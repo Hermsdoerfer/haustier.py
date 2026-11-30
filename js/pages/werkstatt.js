@@ -148,7 +148,7 @@ export function werkstattSeite(params) {
           el("div", null, el("strong", null, "Erwartet: "), e.erwartet), el("div", null, el("strong", null, "Tatsächlich: "), e.tatsaechlich),
           e.hinweis ? el("div", null, el("strong", null, "Prüfe: "), e.hinweis) : null,
           el("div", { class: "knopfreihe" }, e.zeile ? knopf(`Zeile ${e.zeile} anzeigen`, () => editor.markiere(e.zeile), "btn btn-klein") : null,
-            e.wissen ? el("a", { class: "btn btn-klein", href: "#/wissen/" + e.wissen }, "Wissensspeicher: " + ((WISSEN.find(w => w.id === e.wissen) || {}).begriff || e.wissen)) : null))))),
+            null))))),
       best < r.ergebnisse.length ? el("div", { class: "hinweis", style: { margin: "10px" } }, "Nächster Schritt: Bearbeite zuerst den obersten nicht bestandenen Test. Wenn du nicht weiterkommst, nutze die nächste Hilfestufe im Reiter „Hilfen“.") :
         el("div", { class: "hinweis gut", style: { margin: "10px" } }, "Alle Tests bestanden. Erkläre einer Partnerin oder einem Partner, wie dein Programm die Anforderungen erfüllt."));
   }

@@ -4,7 +4,7 @@ import { store } from "./store.js";
 import { python } from "./python.js";
 import { CONFIG } from "./config.js";
 import { KAPITEL } from "./content/kapitel.js";
-import { startSeite, kapitelSeite, laborSeite, modellSeite, wissenSeite, lernstandSeite, mappeSeite, sicherungSeite, infoSeite } from "./pages/seiten.js";
+import { startSeite, kapitelSeite, laborSeite, modellSeite, wissenSeite, lernstandSeite, mappeSeite, sicherungSeite } from "./pages/seiten.js";
 import { klassenSeite } from "./pages/klasse.js";
 import { pixelKatze } from "./tools/tier.js";
 import { werkstattSeite } from "./pages/werkstatt.js";
@@ -29,7 +29,7 @@ const NAV = [
   ["Übersicht", [["#/start", "Startseite", "start"]]],
   ["Kapitel", KAPITEL.map(k => [`#/kapitel/${k.nr}`, k.titel, "kapitel/" + k.nr, k.nr])],
   ["Arbeiten", [["#/werkstatt", "Projektwerkstatt", "werkstatt"], ["#/sicherung", "Sichern", "sicherung"]]],
-  ["Weiteres", [["#/info", "Hinweise und Technik", "info"], ["#/klasse", "Klassenübersicht (Lehrkraft)", "klasse"]]],
+  ["Weiteres", [["#/klasse", "Klassenübersicht (Lehrkraft)", "klasse"]]],
 ];
 
 let aufraeumen = null;
@@ -67,7 +67,6 @@ function route() {
       case "werkstatt": { const w = werkstattSeite(params); seite = w.el; aufraeumen = w.aufraeumen; ortText = "Projektwerkstatt"; break; }
       case "labor": seite = laborSeite(teile[1]); ortText = "Experimentierlabor"; break;
       case "sicherung": seite = sicherungSeite(); ortText = "Sichern"; break;
-      case "info": seite = infoSeite(); ortText = "Hinweise und Technik"; break;
       case "klasse": seite = klassenSeite(); ortText = "Klassenübersicht"; break;
       default: seite = startSeite(); ortText = "Startseite";
     }

@@ -21,6 +21,7 @@ function speichere(id, daten) {
 const norm = (t) => String(t ?? "").replace(/\r/g, "").split("\n").map(z => z.replace(/\s+$/g, "").replace(/\s+/g, " ").trim()).filter(z => z.length).join("\n");
 
 function naechsterSchritt(item) {
+  return null; // Wissensspeicher entfällt; Nachlesen im Hefter
   const ids = new Set();
   for (const k of item.k || []) { const kk = KOMPETENZEN.find(x => x.id === k); if (kk) kk.wissen.forEach(w => ids.add(w)); }
   if (!ids.size) return null;

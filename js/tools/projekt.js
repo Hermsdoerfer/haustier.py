@@ -55,7 +55,7 @@ export function projektplan() {
     box.append(
       feld("idee", "Meine Erweiterungsidee", true, "Was soll dein Spiel zusätzlich können?"),
       feld("ziel", "Ziel", true, "Woran erkennt man am Ende, dass die Erweiterung funktioniert?"),
-      el("div", { class: "hinweis" }, "Modellierung: Zeichne die betroffenen Klassen in der ", el("a", { href: "#/modell" }, "Modellierungswerkstatt"), ". Markiere, was neu oder überschrieben ist."),
+      el("div", { class: "hinweis" }, "Modellierung: Skizziere die betroffenen Klassen als Klassenkarte im Hefter (DS 5, Teil A). Markiere, was neu oder überschrieben ist."),
       feld("klassen", "Geplante Klassen und Methoden", true, "Welche Klassen änderst oder ergänzt du? Welche Methoden? Öffentlich oder privat?"),
       feld("erfolg", "Persönliche Erfolgskriterien", true, "Was willst du für dich erreichen? z. B. „Ich setze super() sinnvoll ein.“"),
       el("strong", null, "Aufgabenliste (optional)"),

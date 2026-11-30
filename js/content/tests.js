@@ -92,7 +92,7 @@ def _():
     erwarte(werte(b) == b0, "Objekt b behält seine Werte, wenn nur a spielt.", f"b hat {werte(b)}")
 
 @test("Mindestens eine eigene Methode", konzept="Methode", wissen="methode",
-      hinweis="Ergänze eine Methode aus deinem Modell, z. B. buersten(). Sie soll mindestens einen Attributwert verändern.")
+      hinweis="Ergänze die eigene Methode von deiner Klassenkarte (Hefter, DS 1). Sie soll mindestens einen Attributwert verändern.")
 def _():
     K = klasse("Haustier")
     eigene = [n for n, v in vars(K).items() if callable(v) and n not in R["standard"] and not n.startswith("__")]

@@ -1,6 +1,6 @@
 // Service Worker: Offline-Nutzung und Cross-Origin-Isolation.
 // Setzt die Kopfzeilen COOP/COEP, damit SharedArrayBuffer verfügbar ist (direkte input()-Eingabe und sanfter Programmabbruch).
-const VERSION = "c67e33533dd2";
+const VERSION = "c5d28fc25195";
 const CACHE = "haustier-" + VERSION;
 
 self.addEventListener("install", (event) => {

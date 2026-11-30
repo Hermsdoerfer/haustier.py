@@ -49,6 +49,7 @@ export const KAPITEL = [
           "Rufe bei einem Objekt mehrere Methoden auf. Verändert sich das andere Objekt?",
           "Füttere ein Objekt mehrmals. Was fällt dir auf?",
         ] }),
+        { t: "zusatz", titel: "Schon fertig? Werte vorhersagen trainieren.", inhalt: [tool("vorhersage")] },
       ] },
       { titel: "Exit-Ticket", art: "Was habe ich gelernt?", min: 8, marken: ["EA"], bloecke: [
         { t: "ticket", art: "exit", items: [
@@ -75,7 +76,7 @@ export const KAPITEL = [
           "Bello frisst.\n0", { afb: "II", k: ["K4", "K5"], ausfuehrbar: true }),
       ] },
       { titel: "Untersuchen", lh: "explore", art: "Schritt für Schritt: Was tut Python?", min: 12, marken: ["PA"], bloecke: [
-        text("Gehe den Ablauf Schritt für Schritt durch und beantworte zwei Fragen:\n\n1. Wohin springt Python bei `bello = Haustier(\"Bello\")`?\n2. Wofür steht `self`, während `mimi.fuettern()` läuft?\n\nOrdne parallel im Hefter (Teil A) die Klassenkarte dem Code zu."),
+        text("Gehe den Ablauf Schritt für Schritt durch und beantworte zwei Fragen:\n\n1. Wohin springt Python bei `bello = Haustier(\"Bello\")`?\n2. Wofür steht `self`, während `mimi.fuettern()` läuft?\n\nOrdne parallel im Hefter (Teil B) die Klassenkarte dem Code zu."),
         tool("ablauf", { beispiel: "T1" }),
         mc("k2u2", "Wofür steht `self`, während `mimi.fuettern()` ausgeführt wird?", [
           { t: "für die Klasse Haustier", ok: false, fb: "self ist kein Bauplan, sondern ein Objekt." },
@@ -91,7 +92,7 @@ export const KAPITEL = [
       { titel: "Erweitern", lh: "build", art: "Eigenständig programmieren", min: 24, marken: ["PA"], bloecke: [
         text("Ergänze in deinem Programm:\n\n1. `schlafen()`: Hunger +10, Energie +40\n2. `zeit_vergeht()`: Hunger +8, Energie −5, Laune −5\n3. eine eigene Methode von deiner Klassenkarte (Hefter, DS 1)\n\nFühre nach jeder Methode die Tests aus. Hilfen findest du in der Werkstatt im Reiter „Hilfen“."),
         tool("werkstatt", { id: "w2" }),
-        { t: "zusatz", titel: "Schon fertig? Finde den Fehler.", inhalt: [tool("experiment", { id: "E4" })] },
+        { t: "zusatz", titel: "Schon fertig? Finde den Fehler, dann viele Objekte in einer Liste.", inhalt: [tool("experiment", { id: "E4" }), tool("experiment", { id: "E5" })] },
       ] },
       { titel: "Exit-Ticket", lh: "check", art: "Was habe ich heute gelernt?", min: 7, marken: ["EA"], bloecke: [
         { t: "ticket", art: "exit", items: [
@@ -117,13 +118,15 @@ export const KAPITEL = [
           of("k3e2", "Ist der Zustand von t am Ende sinnvoll? Begründe.", ["Hunger kann nicht negativ sein, Laune liegt über 100.", "Ursache: Methoden prüfen nicht, und von außen kann jeder Werte setzen."], { afb: "III", k: ["K7"] }),
         ] },
       ] },
-      { titel: "Das Problem im eigenen Programm", art: "Ausprobieren", min: 5, marken: ["EA"], bloecke: [
+      { titel: "Das Problem ausprobieren", art: "Ausprobieren", min: 5, marken: ["EA"], bloecke: [
         text("Probiere aus, wie leicht man ein ungeschütztes Haustier in einen unsinnigen Zustand bringt."),
         tool("experiment", { id: "E6" }),
       ] },
       { titel: "Dein Haustier schützen", art: "Programmieren", min: 30, marken: ["PA"], bloecke: [
         text("Du überarbeitest **dein eigenes Programm** aus Kapitel 2. Lege vorher einen Sicherungspunkt an."),
         tool("werkstatt", { id: "w3" }),
+        { t: "basis", titel: "Unsicher? Erst ansehen, dann puzzeln, dann tippen.", inhalt: [tool("ablauf", { beispiel: "T2" }), tool("puzzle", { ids: ["P3"] })] },
+        { t: "zusatz", titel: "Schon fertig? Ist privat wirklich privat? Danach: das Schließfach.", inhalt: [tool("experiment", { id: "E7" }), tool("experiment", { id: "E8" })] },
       ] },
       { titel: "Exit-Ticket", art: "Was habe ich gelernt?", min: 8, marken: ["EA"], bloecke: [
         { t: "ticket", art: "exit", items: [
@@ -162,6 +165,8 @@ export const KAPITEL = [
       ] },
       { titel: "Unterklassen programmieren", art: "Programmieren", min: 30, marken: ["PA"], bloecke: [
         tool("werkstatt", { id: "w4" }),
+        { t: "basis", titel: "Unsicher? Erst die Katze puzzeln.", inhalt: [tool("puzzle", { ids: ["P4"] })] },
+        { t: "zusatz", titel: "Schon fertig? Polymorphie im Tierheim, dann zwei Entwürfe bewerten.", inhalt: [tool("experiment", { id: "E10" }), tool("puzzle", { ids: ["P5"] }), tool("experiment", { id: "E11" })] },
       ] },
       { titel: "Exit-Ticket", art: "Was habe ich gelernt?", min: 8, marken: ["EA"], bloecke: [
         { t: "ticket", art: "exit", items: [
@@ -185,6 +190,7 @@ export const KAPITEL = [
       ] },
       { titel: "Umsetzen und testen", art: "Programmieren", min: 40, marken: ["PA"], bloecke: [
         tool("werkstatt", { id: "w5" }),
+        { t: "zusatz", titel: "Schon fertig? Spielschleife mit Eingabe, dann: Was kostet die App?", inhalt: [tool("experiment", { id: "E12" }), tool("experiment", { id: "E13" })] },
       ] },
       { titel: "Abschluss", art: "Was habe ich gelernt?", min: 8, marken: ["EA"], bloecke: [
         { t: "ticket", art: "exit", items: [

@@ -1,4 +1,4 @@
-// Seiten: Start, Kapitel, Experimentierlabor, Modellierung, Wissensspeicher, Lernstand, Projektmappe, Sicherung, Info
+// Seiten: Start, Kapitel, Experimentierlabor, Sicherung (weitere ältere Seiten sind nicht mehr verlinkt)
 import { el, leeren, md, inline, marke, knopf, toast, dialog, uhrzeit } from "../ui.js";
 import { store, herunterladen, dateiWaehlen, zeitstempel } from "../store.js";
 import { python } from "../python.js";
@@ -30,7 +30,7 @@ export function startSeite() {
     el("div", { class: "start-kopf" }, el("h1", null, CONFIG.appName),
       el("p", { class: "lead" }, "In fünf Doppelstunden programmierst du ein Spiel mit einem virtuellen Haustier. Die App brauchst du zum Ausprobieren und Programmieren. Alles andere steht in deinem Hefter.")),
     el("div", { class: "weiter" }, el("div", null, el("div", { class: "klein", style: { color: "#C9D4EA" } }, Object.keys(s.antworten || {}).length ? "Zuletzt bearbeitet" : "Hier beginnst du"),
-      el("strong", null, `Kapitel ${letzte.nr}: ${letzte.titel}`), el("div", null, `Phase: ${phase.titel}`)),
+      el("strong", null, `Kapitel ${letzte.nr}: ${letzte.titel}`), el("div", null, `Schritt: ${phase.titel}`)),
       el("a", { class: "btn", href: `#/kapitel/${letzte.nr}/${s.nav.phase || 0}` }, "Weiterarbeiten")),
     el("div", { class: "kapitelliste" }, KAPITEL.map(k => { const ms = (s.meilensteine[k.nr] || {}).erreicht;
       return el("a", { class: "kapitelkarte", href: `#/kapitel/${k.nr}` }, el("div", { class: "knr" }, `Doppelstunde ${k.nr}`), el("strong", null, k.titel), el("div", { class: "lf" }, k.leitfrage),
@@ -105,7 +105,7 @@ export function kapitelSeite(nr, phaseNr) {
       k.phasen.map((x, i) => el("a", { href: `#/kapitel/${k.nr}/${i}`, class: (i === p ? "aktiv " : "") + (besucht.has(i) ? "besucht" : ""), "aria-current": i === p ? "step" : undefined, "aria-label": `Schritt ${i + 1}: ${x.titel}`, title: x.titel }, String(i + 1))),
       el("span", { class: "zaehler" }, `Schritt ${p + 1} von ${k.phasen.length}`)),
     lhMarke(lhVon(ph)),
-    el("div", { class: "phase-kopf" }, el("h2", null, ph.titel), el("span", { class: "dauer" }, `ca. ${ph.min} min`)),
+    el("div", { class: "phase-kopf" }, el("h2", null, ph.titel)),
     el("div", { class: "phase-art" }, ph.art), ph.bloecke.map(b => renderBlock(b, k)),
     el("div", { class: "phasen-nav" },
       p > 0 ? el("a", { class: "btn", href: `#/kapitel/${k.nr}/${p - 1}` }, "← " + k.phasen[p - 1].titel) : (k.nr > 1 ? el("a", { class: "btn", href: `#/kapitel/${k.nr - 1}/${KAPITEL[k.nr - 2].phasen.length - 1}` }, "← Kapitel " + (k.nr - 1)) : el("span")),
@@ -271,8 +271,7 @@ export function sicherungSeite() {
         knopf("Programm als .py", () => herunterladen(`haustier_${zeitstempel()}.py`, s.projekt.code, "text/x-python"), "btn btn-klein"),
         el("a", { class: "btn btn-klein", href: "#/werkstatt" }, "Python-Datei importieren (in der Werkstatt)"),
         knopf("Lern- und Projektdokumentation (HTML, druckbar)", () => erzeugeDokumentation(), "btn btn-klein"),
-        knopf("Lernstandsübersicht für die Lehrkraft", () => erzeugeLehrkraftUebersicht(), "btn btn-klein"),
-        el("a", { class: "btn btn-klein", href: "#/wissen/druck" }, "OOP-Lernblatt"))),
+        knopf("Lernstandsübersicht für die Lehrkraft", () => erzeugeLehrkraftUebersicht(), "btn btn-klein"))),
     el("div", { class: "abschnitt" }, el("h2", null, "Interne Sicherungen"), el("p", { class: "klein" }, "Werden automatisch vor jedem Import und vor dem Zurücksetzen angelegt (die letzten zehn)."), sicherungsListe),
     el("div", { class: "abschnitt" }, el("h2", null, "Zurücksetzen"), el("p", null, "Löscht den gesamten Arbeitsstand in diesem Browser. Vorher wird eine interne Sicherung angelegt."),
       knopf("Alles zurücksetzen", async () => { if (await dialog({ titel: "Wirklich alles zurücksetzen?", text: "Exportiere vorher deinen Arbeitsstand. Der aktuelle Stand wird intern gesichert.", ok: "Zurücksetzen", gefahr: true })) { await store.allesLoeschen(); location.hash = "#/start"; location.reload(); } }, "btn btn-gefahr btn-klein"),
@@ -291,27 +290,3 @@ export async function pruefeOffline() {
   } catch (e) { return "unbekannt"; }
 }
 
-// ============================================================== Info
-export function infoSeite() {
-  return el("div", { class: "seite" }, el("h1", null, "Hinweise zur Lernumgebung"),
-    el("div", { class: "abschnitt" }, el("h2", null, "So arbeitest du"), md("- Die **Kapitel** führen durch die fünf Doppelstunden. Du kannst jederzeit vor- und zurückspringen.\n- In der **Projektwerkstatt** entsteht dein eigenes Programm. Es wird automatisch gespeichert und nie durch eine Musterlösung ersetzt.\n- Im **Experimentierlabor** untersuchst du vorbereitete Beispiele, ohne dein Projekt zu verändern.\n- Die **Modellierungswerkstatt** ist für Klassenkarten, Objektkarten, Zustandstabellen und Klassendiagramme.\n- Oben rechts wählst du die **Unterstützung**: Grundlagen zeigt Lernhilfen geöffnet an, Vertiefung zeigt zusätzliche Aufgaben geöffnet an. Alles bleibt in jeder Stufe erreichbar.\n- Am Ende jeder Doppelstunde: **Arbeitsstand exportieren** und im LernSax-Ordner ablegen.")),
-    el("div", { class: "abschnitt" }, el("h2", null, "Python in der Lernumgebung"), md(`- Python 3.12 (Pyodide ${CONFIG.pyodideVersion}) läuft vollständig in deinem Browser. Es werden keine Programme an einen Server geschickt.\n- **input()** funktioniert direkt in der Konsole, wenn der Browser das erlaubt. Sonst trägst du die Eingaben vorab ein.\n- Starte dein Spiel unter \`if __name__ == "__main__":\`. Dann können die Tests dein Programm laden, ohne dass das Spiel startet.\n- **Stopp** bricht laufende Programme ab, z. B. Endlosschleifen.\n- Eigene Objekte zeigst du mit \`from lernumgebung import zeige\` und \`zeige(bello)\` grafisch an. Die Anzeige liest die echten Werte aus Python.`)),
-    el("div", { class: "abschnitt" }, el("h2", null, "Datenschutz"), md("Es gibt keine Anmeldung, kein Tracking und keine Übertragung von Daten an Dritte. Alle Daten bleiben in diesem Browser, bis du sie selbst exportierst.")),
-    technikStatus(),
-    el("div", { class: "abschnitt" }, el("h2", null, "Grenzen"), md("- Daten im Browser können durch Löschen der Websitedaten verloren gehen. Exportiere regelmäßig.\n- Automatische Tests prüfen nur ausgewählte Eigenschaften. Sie sind kein Nachweis vollständigen Verständnisses.\n- Die Empfehlungen für Lernhilfen sind regelbasiert. Es gibt keine KI-Auswertung deines Lernprozesses.\n- Die Ablauf-Visualisierung ist kein vollständiger Debugger.")));
-}
-
-function technikStatus() {
-  const zeilen = el("tbody");
-  const zeile = (k, v) => zeilen.append(el("tr", null, el("th", { style: { width: "34%" } }, k), el("td", null, v)));
-  zeile("Cross-Origin-Isolation", self.crossOriginIsolated ? "aktiv: input() direkt in der Konsole, sanfter Abbruch" : "nicht aktiv: Eingaben vorab eintragen, Stopp startet Python neu");
-  zeile("Service Worker", navigator.serviceWorker && navigator.serviceWorker.controller ? "aktiv" : "nicht aktiv");
-  const off = el("span", null, "wird geprüft …"); zeile("Offline-Dateien", off);
-  pruefeOffline().then(t => { off.textContent = t; });
-  const dauer = el("span", null, "wird geprüft …"); zeile("Dauerhafter Speicher", dauer);
-  (navigator.storage && navigator.storage.persisted ? navigator.storage.persisted() : Promise.resolve(null))
-    .then(p => { dauer.textContent = p === null ? "unbekannt" : p ? "vom Browser zugesichert" : "nicht zugesichert: regelmäßig exportieren"; }).catch(() => { dauer.textContent = "unbekannt"; });
-  zeile("Als App gestartet", (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone ? "ja (Home-Bildschirm)" : "nein (im Browser)");
-  zeile("Python", `Pyodide ${CONFIG.pyodideVersion} (Python 3.12)`);
-  return el("div", { class: "abschnitt" }, el("h2", null, "Technischer Status dieses Geräts"), el("table", { class: "t" }, zeilen));
-}

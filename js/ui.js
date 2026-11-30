@@ -31,7 +31,7 @@ export function inline(text) {
     else if (s.startsWith("`")) frag.appendChild(el("code", null, s.slice(1, -1)));
     else {
       const [id, label] = s.slice(2, -2).split("|");
-      frag.appendChild(el("a", { href: "#/wissen/" + id, class: "begriff" }, label || id));
+      frag.appendChild(el("strong", { class: "begriff" }, label || id));
     }
     last = m.index + s.length;
   }

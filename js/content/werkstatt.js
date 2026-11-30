@@ -3,17 +3,18 @@
 export const WERKSTATT = {
   w2: {
     kapitel: 2, titel: "Meine Haustierklasse", suite: "w2", vorlage: true,
-    ziel: "Übertrage deine Klassenkarte aus dem Hefter in Python: Klasse Haustier mit Konstruktor, den vier Methoden der Regelkarte und mindestens einer eigenen Methode.",
+    ziel: "Übertrage die Regelkarte in Python: Klasse Haustier mit Konstruktor, den vier Methoden der Regelkarte und mindestens einer eigenen Methode von deiner Klassenkarte.",
     schritte: [
-      "Konstruktor: name speichern, Startwerte 30, 70, 60.",
-      "Die vier Methoden nach der Regelkarte schreiben.",
-      "Eine eigene Methode aus deiner Klassenkarte ergänzen.",
-      "Zwei Objekte erzeugen, Methoden aufrufen, Tests ausführen.",
+      "Startgerüst einfügen: Konstruktor und fuettern() sind fertig.",
+      "spielen() nach dem Muster von fuettern() schreiben.",
+      "schlafen() und zeit_vergeht() ergänzen.",
+      "Eine eigene Methode von deiner Klassenkarte ergänzen.",
+      "Nach jeder Methode die Tests ausführen.",
     ],
     hilfen: [
       "Schau auf deine Klassenkarte im Hefter: Jedes Attribut wird im Konstruktor angelegt, jede Methode mit def geschrieben.",
       "In Methoden schreibt man Attribute immer mit self davor: self.hunger = self.hunger - 30. Ohne self entsteht nur eine lokale Variable, und das Objekt ändert sich nicht.",
-      "So beginnt der Konstruktor:\n\ndef __init__(self, name):\n    self.name = name\n    self.hunger = 30\n    self.energie = 70\n    self.laune = 60",
+      "So beginnt spielen(), genau eingerückt wie fuettern():\n\n    def spielen(self):\n        self.hunger = self.hunger + 10\n        # Energie und Laune genauso\n        print(self.name, \"spielt.\")",
     ],
   },
   w3: {

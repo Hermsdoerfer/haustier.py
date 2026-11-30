@@ -40,7 +40,7 @@ export function kompetenzAuswertung(s = store.stand) {
     let hinweis = null, hinweisArt = "";
     if (selbst === 3 && ueben.length && !nachgewiesen.length) { hinweis = "Du schätzt dich sicher ein, die überprüften Aufgaben zeigen aber noch Lücken. Vergleiche deine Lösungen mit den Rückmeldungen."; hinweisArt = "warn"; }
     else if (selbst === 1 && nachgewiesen.length >= 2) { hinweis = "Du schätzt dich unsicher ein, hast aber bereits mehrere Aufgaben richtig gelöst. Erkläre das Konzept jemandem; das stärkt die Sicherheit."; }
-    else if (ueben.length) { hinweis = "Empfehlung: Lies im Wissensspeicher nach und bearbeite die Lernhilfen (Grundlagen) des Kapitels " + k.kapitel + "."; }
+    else if (ueben.length) { hinweis = "Empfehlung: Lies den Hefteintrag zu DS " + k.kapitel + " nach und nutze in der Werkstatt die Hilfen."; }
     else if (!bearbeitet.length && kennengelernt) { hinweis = "Noch keine Aufgabe zu diesem Ziel bearbeitet."; }
     return { k, kennengelernt, bearbeitet: [...new Set(bearbeitet)], nachgewiesen: [...new Set(nachgewiesen)], ueben: [...new Set(ueben)], selbst, hinweis, hinweisArt };
   });
