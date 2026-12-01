@@ -248,8 +248,8 @@ def _():
 
   // ---------------------------------------------------------------- Kapitel 5
   w5: { titel: "Kapitel 5: eigenes Spiel", code: VORSPANN + `
-@test("Das Programm lässt sich laden, ohne dass das Spiel startet", konzept="Testen", wissen="testen",
-      hinweis="Starte das Spiel unter if __name__ == \\"__main__\\":, damit Tests dein Programm laden können.")
+@test("Das Programm lässt sich laden", konzept="Testen", wissen="testen",
+      hinweis="Die Tests laden dein Programm bis zur ersten Eingabe mit input(). Klassen und Testfunktionen müssen deshalb über dem Spielstart stehen.")
 def _():
     klasse("Haustier")
 

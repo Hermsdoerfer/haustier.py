@@ -5,7 +5,8 @@ export const WERKSTATT = {
     kapitel: 2, titel: "Meine Haustierklasse", suite: "w2", vorlage: true,
     ziel: "Übertrage die Regelkarte in Python: Klasse Haustier mit Konstruktor, den vier Methoden der Regelkarte und mindestens einer eigenen Methode von deiner Klassenkarte.",
     schritte: [
-      "Startgerüst einfügen: Konstruktor und fuettern() sind fertig.",
+      "Konstruktor und fuettern() nach dem Code am Beamer abschreiben, status() ergänzen.",
+      "Ausführen: Erscheint „Bello frisst.“?",
       "spielen() nach dem Muster von fuettern() schreiben.",
       "schlafen() und zeit_vergeht() ergänzen.",
       "Eine eigene Methode von deiner Klassenkarte ergänzen.",
@@ -14,7 +15,7 @@ export const WERKSTATT = {
     hilfen: [
       "Schau auf deine Klassenkarte im Hefter: Jedes Attribut wird im Konstruktor angelegt, jede Methode mit def geschrieben.",
       "In Methoden schreibt man Attribute immer mit self davor: self.hunger = self.hunger - 30. Ohne self entsteht nur eine lokale Variable, und das Objekt ändert sich nicht.",
-      "So beginnt spielen(), genau eingerückt wie fuettern():\n\n    def spielen(self):\n        self.hunger = self.hunger + 10\n        # Energie und Laune genauso\n        print(self.name, \"spielt.\")",
+      "So beginnt spielen(), genau eingerückt wie fuettern():\n\n    def spielen(self):\n        self.hunger = self.hunger + 10\n        # Energie und Laune genauso\n        print(self.name, \"spielt.\")\n\nLäuft dein Konstruktor nicht? Bei leerem Programm kannst du unter „Bausteine“ Konstruktor und fuettern() als Notfall einfügen.",
     ],
   },
   w3: {
@@ -57,7 +58,7 @@ export const WERKSTATT = {
       "Sicherungspunkt „vor Projektstart“ anlegen.",
       "Erweiterung nach deinem Plan im Hefter umsetzen.",
       "Zwei eigene Testfunktionen schreiben (def test_...(): mit assert).",
-      "Spiel unter if __name__ == \"__main__\": starten, Tests ausführen.",
+      "Spiel ganz unten im Programm starten, darüber die Testfunktionen. Tests ausführen.",
     ],
     hilfen: [
       "Formuliere, was deine Erweiterung können soll, als Testfall: Ausgangslage, Aktion, erwartetes Ergebnis.",

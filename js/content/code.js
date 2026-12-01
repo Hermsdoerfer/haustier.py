@@ -161,11 +161,11 @@ export const SPIELSCHLEIFE = `def spiel(tier, tage=7):
     tier.status()
 
 
-if __name__ == "__main__":
-    mein_tier = Haustier("Bello")
-    spiel(mein_tier)`;
 
-// Startgerüst für die Projektwerkstatt (Kapitel 2). Wird nur auf ausdrücklichen Wunsch eingefügt.
+# Spiel starten: diese Zeile steht immer ganz unten im Programm.
+# spiel(Haustier("Bello"))`;
+
+// Notfall-Gerüst für Kapitel 2 (entspricht dem Live-Coding der Lehrkraft). Wird nur auf ausdrücklichen Wunsch in ein leeres Programm eingefügt.
 export const STARTGERUEST = `# Mein virtuelles Haustier
 # Dieses Programm entwickelst du in allen Stunden weiter.
 
@@ -191,8 +191,7 @@ class Haustier:
               "| Energie:", self.energie, "| Laune:", self.laune)
 
 
-if __name__ == "__main__":
-    bello = Haustier("Bello")
-    bello.fuettern()
-    bello.status()
+bello = Haustier("Bello")
+bello.fuettern()
+bello.status()
 `;

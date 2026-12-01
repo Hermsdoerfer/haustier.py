@@ -75,7 +75,7 @@ export const KAPITEL = [
         au("k2p1", "Was gibt dieses Programm aus? Notiere deine Vorhersage, bevor du es ausführst.", VORHERSAGE_DS2,
           "Bello frisst.\n0", { afb: "II", k: ["K4", "K5"], ausfuehrbar: true }),
       ] },
-      { titel: "Untersuchen", lh: "explore", art: "Schritt für Schritt: Was tut Python?", min: 12, marken: ["PA"], bloecke: [
+      { titel: "Untersuchen", lh: "explore", art: "Schritt für Schritt: Was tut Python?", min: 10, marken: ["PA"], bloecke: [
         text("Gehe den Ablauf Schritt für Schritt durch und beantworte zwei Fragen:\n\n1. Wohin springt Python bei `bello = Haustier(\"Bello\")`?\n2. Wofür steht `self`, während `mimi.fuettern()` läuft?\n\nOrdne parallel im Hefter (Teil B) die Klassenkarte dem Code zu."),
         tool("ablauf", { beispiel: "T1" }),
         mc("k2u2", "Wofür steht `self`, während `mimi.fuettern()` ausgeführt wird?", [
@@ -84,12 +84,12 @@ export const KAPITEL = [
           { t: "für alle Haustiere gleichzeitig", ok: false, fb: "Ein Methodenaufruf betrifft genau ein Objekt." },
         ], { afb: "II", k: ["K5"] }),
       ] },
-      { titel: "Verändern", lh: "build", art: "Ein vorhandenes Programm nach Muster erweitern", min: 12, marken: ["PA"], bloecke: [
-        text("Öffne die Projektwerkstatt und füge das **Startgerüst** ein. Konstruktor und `fuettern()` sind schon da. Schreibe `spielen()` nach demselben Muster: Hunger +10, Energie −15, Laune +20, Ausgabe „… spielt.“\n\nDie Tests zeigen dir, wie weit du bist."),
+      { titel: "Verändern", lh: "build", art: "Klasse abschreiben, nach Muster erweitern", min: 12, marken: ["PA"], bloecke: [
+        text("Öffne die Projektwerkstatt. Schreibe die Klasse ab, die ihr gemeinsam am Beamer entwickelt habt: Konstruktor, `fuettern()` und `status()`. Führe sie aus.\n\nSchreibe dann `spielen()` nach demselben Muster wie `fuettern()`: Hunger +10, Energie −15, Laune +20, Ausgabe „… spielt.“ Die Tests zeigen dir, wie weit du bist."),
         tool("werkstatt", { id: "w2" }),
         { t: "basis", titel: "Unsicher? Erst puzzeln, dann tippen.", inhalt: [tool("puzzle", { ids: ["P2"] })] },
       ] },
-      { titel: "Erweitern", lh: "build", art: "Eigenständig programmieren", min: 24, marken: ["PA"], bloecke: [
+      { titel: "Erweitern", lh: "build", art: "Eigenständig programmieren", min: 22, marken: ["PA"], bloecke: [
         text("Ergänze in deinem Programm:\n\n1. `schlafen()`: Hunger +10, Energie +40\n2. `zeit_vergeht()`: Hunger +8, Energie −5, Laune −5\n3. eine eigene Methode von deiner Klassenkarte (Hefter, DS 1)\n\nFühre nach jeder Methode die Tests aus. Hilfen findest du in der Werkstatt im Reiter „Hilfen“."),
         tool("werkstatt", { id: "w2" }),
         { t: "zusatz", titel: "Schon fertig? Finde den Fehler, dann viele Objekte in einer Liste.", inhalt: [tool("experiment", { id: "E4" }), tool("experiment", { id: "E5" })] },
@@ -128,7 +128,7 @@ export const KAPITEL = [
         { t: "basis", titel: "Unsicher? Erst ansehen, dann puzzeln, dann tippen.", inhalt: [tool("ablauf", { beispiel: "T2" }), tool("puzzle", { ids: ["P3"] })] },
         { t: "zusatz", titel: "Schon fertig? Ist privat wirklich privat? Danach: das Schließfach.", inhalt: [tool("experiment", { id: "E7" }), tool("experiment", { id: "E8" })] },
       ] },
-      { titel: "Exit-Ticket", art: "Was habe ich gelernt?", min: 8, marken: ["EA"], bloecke: [
+      { titel: "Exit-Ticket", art: "Was habe ich gelernt?", min: 7, marken: ["EA"], bloecke: [
         { t: "ticket", art: "exit", items: [
           za("k3x2", "Ein Objekt der gekapselten Klasse hat Hunger 20, Energie 10, Laune 95. Gib die Werte an.", ["nach t.spielen()", "danach t.fuettern()"], W, [[20, 10, 95], [0, 10, 100]], { afb: "II", k: ["K7"], vorhersage: true }),
           mc("k3x3", "`print(t.__laune)` erzeugt eine Fehlermeldung. Wie fragt man die Laune richtig ab?", [
@@ -163,7 +163,7 @@ export const KAPITEL = [
           { t: "Python findet fuettern() in der Oberklasse Haustier und führt es aus.", ok: true, fb: "Methodensuche: erst die Klasse des Objekts, dann die Oberklasse." },
         ], { afb: "II", k: ["K10"] }),
       ] },
-      { titel: "Unterklassen programmieren", art: "Programmieren", min: 30, marken: ["PA"], bloecke: [
+      { titel: "Unterklassen programmieren", art: "Programmieren", min: 32, marken: ["PA"], bloecke: [
         tool("werkstatt", { id: "w4" }),
         { t: "basis", titel: "Unsicher? Erst die Katze puzzeln.", inhalt: [tool("puzzle", { ids: ["P4"] })] },
         { t: "zusatz", titel: "Schon fertig? Polymorphie im Tierheim, dann zwei Entwürfe bewerten.", inhalt: [tool("experiment", { id: "E10" }), tool("puzzle", { ids: ["P5"] }), tool("experiment", { id: "E11" })] },
@@ -188,11 +188,11 @@ export const KAPITEL = [
           au("k5e2", "Gib die Ausgabe an.", 'class Katze(Haustier):\n    def laut_geben(self):\n        return "Miau."\n\ntiere = [Katze("Mimi"), Hund("Rex"), Haustier("Flocke")]\nfor tier in tiere:\n    print(tier.laut_geben())', "Miau.\nWuff!\n...", { afb: "II", k: ["K10"] }),
         ] },
       ] },
-      { titel: "Umsetzen und testen", art: "Programmieren", min: 40, marken: ["PA"], bloecke: [
+      { titel: "Umsetzen und testen", art: "Programmieren", min: 38, marken: ["PA"], bloecke: [
         tool("werkstatt", { id: "w5" }),
         { t: "zusatz", titel: "Schon fertig? Spielschleife mit Eingabe, dann: Was kostet die App?", inhalt: [tool("experiment", { id: "E12" }), tool("experiment", { id: "E13" })] },
       ] },
-      { titel: "Abschluss", art: "Was habe ich gelernt?", min: 8, marken: ["EA"], bloecke: [
+      { titel: "Abschluss", art: "Was habe ich gelernt?", min: 5, marken: ["EA"], bloecke: [
         { t: "ticket", art: "exit", items: [
           of("k5x2", "Welches OOP-Konzept hat dein Programm am meisten verbessert? Begründe an deinem Code.", ["Ein Konzept benannt (Kapselung, Vererbung, Polymorphie).", "Konkrete Stelle im eigenen Programm.", "Nutzen begründet."], { afb: "III", k: ["K12"] }),
         ] },

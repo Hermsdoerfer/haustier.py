@@ -79,7 +79,7 @@ export function werkstattSeite(params) {
   const mehr = el("select", { "aria-label": "Weitere Funktionen", class: "btn", style: { minHeight: "44px" } },
     el("option", { value: "" }, "Weitere Funktionen …"), el("option", { value: "ablauf" }, "Ablauf ansehen (Schritt für Schritt)"), el("option", { value: "objekte" }, "Objekte untersuchen"),
     el("option", { value: "sichern" }, "Sicherungspunkt anlegen"), el("option", { value: "export" }, "Als .py-Datei exportieren"), el("option", { value: "import" }, "Python-Datei importieren"),
-    el("option", { value: "geruest" }, "Startgerüst einfügen (nur bei leerem Programm)"), el("option", { value: "schleife" }, "Baustein: Spielschleife einfügen"), el("option", { value: "seite" }, "Seitenleiste ein- oder ausblenden"),
+    el("option", { value: "geruest" }, "Notfall: Konstruktor und fuettern() einfügen (nur bei leerem Programm)"), el("option", { value: "schleife" }, "Baustein: Spielschleife einfügen"), el("option", { value: "seite" }, "Seitenleiste ein- oder ausblenden"),
     el("option", { value: "neustart" }, "Python neu starten"));
   mehr.addEventListener("change", () => { const v = mehr.value; mehr.value = ""; aktion(v); });
   kopfzeile.append(runBtn, stopBtn, suiteWahl, testBtn, mehr, el("span", { class: "klein", id: "ws-py" }));
@@ -129,8 +129,7 @@ export function werkstattSeite(params) {
     leeren(testBox);
     if (r.ladefehler) {
       testBox.appendChild(el("div", { class: "hinweis fehler", style: { margin: "10px" } }, el("strong", null, "Dein Programm konnte für die Tests nicht geladen werden. "),
-        `${r.ladefehler.typ}: ${r.ladefehler.text}`, r.ladefehler.zeile ? ` (Zeile ${r.ladefehler.zeile})` : "",
-        r.ladefehler.typ === "EOFError" ? el("div", null, "Starte das Spiel unter if __name__ == \"__main__\":, damit die Tests dein Programm laden können, ohne dass input() aufgerufen wird.") : null));
+        `${r.ladefehler.typ}: ${r.ladefehler.text}`, r.ladefehler.zeile ? ` (Zeile ${r.ladefehler.zeile})` : ""));
       if (r.ladefehler.zeile) editor.markiere(r.ladefehler.zeile);
       store.aendern(x => { x.tests[suite] = { zeit: new Date().toISOString(), bestanden: 0, gesamt: 0, ladefehler: true, ergebnisse: [] }; });
       return;
@@ -168,7 +167,7 @@ export function werkstattSeite(params) {
       sichern(); store.version("vor dem Import von " + f.name, "vor-import"); editor.setze(f.text); store.setzeCode(f.text); toast("Datei importiert.", "gut"); zeichneSeite();
     }
     if (v === "geruest") {
-      if (editor.code().trim()) return dialog({ titel: "Programm ist nicht leer", text: "Das Startgerüst wird nur in ein leeres Programm eingefügt, damit nichts überschrieben wird. Lege bei Bedarf eine neue Datei über Export und Leeren an.", abbrechen: null });
+      if (editor.code().trim()) return dialog({ titel: "Programm ist nicht leer", text: "Der Notfall-Baustein wird nur in ein leeres Programm eingefügt, damit nichts überschrieben wird. Lege bei Bedarf eine neue Datei über Export und Leeren an.", abbrechen: null });
       editor.setze(STARTGERUEST); store.setzeCode(STARTGERUEST);
     }
     if (v === "schleife") { editor.einfuegenAmCursor("\n\n" + SPIELSCHLEIFE + "\n"); toast("Spielschleife am Cursor eingefügt. Passe sie an dein Programm an."); }
@@ -192,7 +191,7 @@ export function werkstattSeite(params) {
         teil(el("strong", null, "Arbeitsschritte"), el("div", { class: "kriterien" }, w.schritte.map((x, i) => el("label", null,
           el("input", { type: "checkbox", checked: (erledigt.schritte || [])[i] ? true : undefined, onchange: (e) => store.aendern(st => { const a = st.antworten["ws-" + auftrag] || {}; const sch = [...(a.schritte || [])]; sch[i] = e.target.checked; st.antworten["ws-" + auftrag] = { ...a, schritte: sch }; }) }), el("span", null, x))))),
         teil(el("div", { class: "klein" }, "Gespeichert wird automatisch. Dein Code wird nie durch eine Musterlösung ersetzt."),
-          w.vorlage && !store.stand.projekt.code.trim() ? knopf("Startgerüst einfügen", () => aktion("geruest"), "btn btn-klein") : null));
+          null));
     }
     if (panelAktiv === "Hilfen") {
       const stufe = store.stand.hilfen[auftrag] || 0;
@@ -205,7 +204,7 @@ export function werkstattSeite(params) {
             i === stufe ? el("div", null, knopf("anzeigen", () => { store.aendern(st => { st.hilfen[auftrag] = stufe + 1; }); zeichneSeite(); }, "btn btn-klein")) : el("div", { class: "klein" }, "erst nach der vorherigen Stufe")))),
         el("details", { class: "panel-teil" }, el("summary", null, "Häufige Fehler"), el("ul", null,
           el("li", null, "self fehlt als Parameter oder vor einem Attribut"), el("li", null, "Einrückung: Methode steht außerhalb der Klasse"),
-          el("li", null, "privates Attribut von außen oder in einer Unterklasse direkt benutzt"), el("li", null, "Spiel startet beim Testen: Hauptprogramm unter if __name__ == \"__main__\": setzen")))));
+          el("li", null, "privates Attribut von außen oder in einer Unterklasse direkt benutzt"), el("li", null, "Hauptprogramm benutzt ein Attribut, das es nicht mehr gibt (zum Beispiel bello.hunger nach der Kapselung)")))));
     }
     if (panelAktiv === "Versionen") {
       const vs = store.stand.versionen;

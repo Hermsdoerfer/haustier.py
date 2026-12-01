@@ -180,8 +180,11 @@ class TestFehler(Exception):
 
 def _lu_tests(code, testcode, regeln_json):
     builtins_input_alt = builtins.input
+    class _LuSpielStopp(BaseException):
+        pass
     def _kein_input(prompt=""):
-        raise EOFError("input() wird während der Tests nicht ausgeführt. Starte dein Spiel unter if __name__ == \"__main__\":")
+        # Beim Testen startet das Spiel nicht: an der ersten Eingabe endet das Hauptprogramm, die Klassen bleiben geladen.
+        raise _LuSpielStopp()
     builtins.input = _kein_input
     ausgabe_puffer = io.StringIO()
     alt_out = sys.stdout
@@ -191,6 +194,8 @@ def _lu_tests(code, testcode, regeln_json):
         sys.stdout = ausgabe_puffer
         try:
             exec(compile(code, "haustier.py", "exec"), S)
+            ladefehler = None
+        except _LuSpielStopp:
             ladefehler = None
         except BaseException as e:
             ladefehler = _lu_fehlerinfo(e, "haustier.py")
