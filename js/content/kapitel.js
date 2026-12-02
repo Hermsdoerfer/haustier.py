@@ -19,19 +19,6 @@ bello.fuettern()
 print(bello.hunger)
 print(mimi.hunger)`;
 
-const PRODUKT_DS2 = `class Produkt:
-    def __init__(self):
-        self.bestand = 10
-
-    def verkaufen(self):
-        self.bestand = self.bestand - 2
-
-
-a = Produkt()
-b = Produkt()
-a.verkaufen()
-print(a.bestand, b.bestand)`;
-
 const mc = (id, frage, optionen, o = {}) => ({ t: "aufgabe", id, format: "mc", frage, optionen, ...o });
 const wf = (id, frage, aussagen, o = {}) => ({ t: "aufgabe", id, format: "wf", frage, aussagen, ...o });
 const zu = (id, frage, links, optionen, loesung, o = {}) => ({ t: "aufgabe", id, format: "zuordnung", frage, links, optionen, loesung, ...o });
@@ -113,21 +100,11 @@ export const KAPITEL = [
         of("k2t2", "Begründet, warum sich die Werte von b nicht verändern dürfen.", ["Beim Aufruf a.spielen() steht self für a.", "Die Methode verändert nur die Attribute von a.", "b hat eigene Attributwerte; beide Objekte entstehen aus derselben Klasse, sind aber unabhängig."], { afb: "II", k: ["K5", "K2"] }),
         { t: "zusatz", titel: "Schon fertig? Eigene Methode und Fehler finden", inhalt: [text("1. Ergänzt die eigene Methode von eurer Klassenkarte aus DS 1 (Hefter S. 5), zum Beispiel `baden()`. Sie soll mindestens einen Attributwert verändern.\n2. Angenommen, in `schlafen()` fehlt vor `energie` das `self.`. Schreibt ein kurzes Hauptprogramm, dessen Ausgabe diesen Fehler sichtbar machen würde. Probiert es aus, indem ihr das `self.` kurz entfernt."), tool("experiment", { id: "E4" }), tool("experiment", { id: "E5" })] },
       ] },
-      { titel: "Sichern und Exit-Ticket", lh: "check", art: "Merksätze prüfen, dann das Exit-Ticket: Gilt das auch außerhalb des Haustiers?", min: 12, marken: ["plenum", "EA"], bloecke: [
-        text("Die Merksätze formuliert ihr gemeinsam in der Klasse und tragt sie im Hefter (S. 7, E) ein. Prüft danach hier, ob ihr die Begriffe richtig zuordnet."),
+      { titel: "Sichern", lh: "check", art: "Merksätze prüfen, Arbeitsstand sichern", min: 8, marken: ["plenum", "PA"], bloecke: [
+        text("Die Merksätze formuliert ihr gemeinsam in der Klasse und tragt sie im Hefter (S. 7, E) ein. Das Exit-Ticket bearbeitet jede Person allein auf dem Zettel. Prüft danach hier, ob ihr die Begriffe richtig zuordnet, und sichert euren Arbeitsstand."),
         zu("k2s1", "Ordne jedem Begriff die passende Aussage zu.", ["Klasse", "Objekt", "self", "Methode"],
           ["beschreibt die gemeinsamen Attribute und Methoden aller Haustiere", "hat eigene Attributwerte, zum Beispiel bello mit Hunger 0", "steht beim Aufruf bello.fuettern() für bello", "beschreibt Verhalten und verändert die Attributwerte des aufgerufenen Objekts"],
           [0, 1, 2, 3], { afb: "I", k: ["K1"] }),
-        text("**Exit-Ticket:** Jede Person bearbeitet es zuerst allein auf dem Zettel und gibt ihn ab. Danach gebt ihr eure Antworten hier gemeinsam ein und lest die Rückmeldung."),
-        { t: "ticket", art: "exit", items: [
-          au("k2x1", "Ein Programm aus einem Warenlager. Welche Ausgabe erzeugt es?", PRODUKT_DS2, "8 10", { afb: "II", k: ["K4", "K6"] }),
-          of("k2x2", "Begründe, warum sich der Bestand von b nicht verändert.", ["Beim Aufruf a.verkaufen() steht self für a.", "Nur das Attribut bestand von a wird verändert.", "b hat einen eigenen Bestand."], { afb: "II", k: ["K5"] }),
-          mc("k2x3", "In `verkaufen()` steht stattdessen `bestand = self.bestand - 2` (ohne `self.` vorn). Was gibt das Programm jetzt aus?", [
-            { t: "8 10", ok: false, fb: "Dafür müsste der neue Wert im Objekt gespeichert werden: self.bestand = …" },
-            { t: "10 10", ok: true, fb: "Die Zuweisung legt eine lokale Variable bestand an. Das Attribut von a bleibt 10, Python meldet keinen Fehler." },
-            { t: "Python meldet einen Fehler.", ok: false, fb: "Die Zeile ist gültiges Python: Sie legt eine lokale Variable an. Fehler gäbe es erst, wenn man bestand ohne self. liest, bevor es belegt ist." },
-          ], { afb: "III", k: ["K5"] }),
-        ] },
         { t: "meilenstein" }, { t: "sicherung" },
       ] },
     ] },
