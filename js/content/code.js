@@ -195,3 +195,11 @@ bello = Haustier("Bello")
 bello.fuettern()
 bello.status()
 `;
+
+
+// Baustein für Kapitel 2: zeit_vergeht() wird am Cursor eingefügt (eingerückt für die Klasse).
+export const BAUSTEIN_ZEIT = `    def zeit_vergeht(self):
+        self.hunger = self.hunger + 8
+        self.energie = self.energie - 5
+        self.laune = self.laune - 5
+`;

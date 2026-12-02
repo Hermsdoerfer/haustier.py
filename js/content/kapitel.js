@@ -14,8 +14,23 @@ const VORHERSAGE_DS2 = `class Haustier:
 
 
 bello = Haustier("Bello")
+mimi = Haustier("Mimi")
 bello.fuettern()
-print(bello.hunger)`;
+print(bello.hunger)
+print(mimi.hunger)`;
+
+const PRODUKT_DS2 = `class Produkt:
+    def __init__(self):
+        self.bestand = 10
+
+    def verkaufen(self):
+        self.bestand = self.bestand - 2
+
+
+a = Produkt()
+b = Produkt()
+a.verkaufen()
+print(a.bestand, b.bestand)`;
 
 const mc = (id, frage, optionen, o = {}) => ({ t: "aufgabe", id, format: "mc", frage, optionen, ...o });
 const wf = (id, frage, aussagen, o = {}) => ({ t: "aufgabe", id, format: "wf", frage, aussagen, ...o });
@@ -63,45 +78,55 @@ export const KAPITEL = [
 
   // =====================================================================================
   { nr: 2, titel: "Vom Bauplan zum Python-Programm", leitfrage: "Woher weiß Python, was füttern heißt?",
-    meilenstein: "Eigene Haustierklasse mit mindestens einer eigenen Methode; alle Tests von Kapitel 2 bestanden.",
+    meilenstein: "Eigene Haustierklasse mit den vier Methoden der Regelkarte; alle Tests von Kapitel 2 bestanden.",
     phasen: [
-      { titel: "Entry-Ticket", lh: "check", art: "Ankommen", min: 5, marken: ["EA"], bloecke: [
+      { titel: "Entry-Ticket", lh: "check", art: "Erst allein überlegen, dann gemeinsam eingeben", min: 5, marken: ["EA", "PA"], bloecke: [
         { t: "ticket", art: "entry", items: [
           za("k2e2", "luna wurde gerade neu erzeugt (30, 70, 60). Gib die Werte an.", ["nach luna.fuettern()", "danach luna.spielen()"], W, [[0, 70, 65], [10, 55, 85]], { afb: "II", k: ["K4"], vorhersage: true }),
           za("k2e3", "Wie viele Klassen und wie viele Objekte gab es im Rollenspiel?", ["Anzahl"], ["Klassen", "Objekte"], [[1, 4]], { afb: "I", k: ["K1"] }),
         ] },
       ] },
       { titel: "Vorhersagen", lh: "predict", art: "Erst allein notieren, dann mit dem Partner vergleichen, dann ausführen", min: 8, marken: ["EA", "PA"], bloecke: [
+        text("Im Programm gibt es zwei Haustiere, aber nur eines wird gefüttert. Notiere zuerst allein im Hefter (S. 6, A), was das Programm ausgibt. Vergleicht, gebt eure Vorhersage hier ein und führt erst dann aus."),
         au("k2p1", "Was gibt dieses Programm aus? Notiere deine Vorhersage, bevor du es ausführst.", VORHERSAGE_DS2,
-          "Bello frisst.\n0", { afb: "II", k: ["K4", "K5"], ausfuehrbar: true }),
+          "Bello frisst.\n0\n30", { afb: "II", k: ["K4", "K5"], ausfuehrbar: true }),
       ] },
       { titel: "Untersuchen", lh: "explore", art: "Schritt für Schritt: Was tut Python?", min: 10, marken: ["PA"], bloecke: [
-        text("Gehe den Ablauf Schritt für Schritt durch und beantworte zwei Fragen:\n\n1. Wohin springt Python bei `bello = Haustier(\"Bello\")`?\n2. Wofür steht `self`, während `mimi.fuettern()` läuft?\n\nOrdne parallel im Hefter (Teil B) die Klassenkarte dem Code zu."),
+        text("Geht den Ablauf Schritt für Schritt durch. Bevor ihr auf „Weiter“ klickt, sagt eine Person voraus, welche Zeile als Nächstes ausgeführt wird. Klärt dabei zwei Fragen:\n\n1. Wohin springt Python bei `bello = Haustier(\"Bello\")`?\n2. Wofür steht `self`, während `bello.fuettern()` läuft, und wofür, während `mimi.fuettern()` läuft?"),
         tool("ablauf", { beispiel: "T1" }),
         mc("k2u2", "Wofür steht `self`, während `mimi.fuettern()` ausgeführt wird?", [
           { t: "für die Klasse Haustier", ok: false, fb: "self ist kein Bauplan, sondern ein Objekt." },
-          { t: "für mimi", ok: true, fb: "self ist das Objekt, dessen Methode gerade ausgeführt wird." },
+          { t: "für mimi", ok: true, fb: "self steht für das Objekt, für das die Methode aufgerufen wurde, hier mimi." },
           { t: "für alle Haustiere gleichzeitig", ok: false, fb: "Ein Methodenaufruf betrifft genau ein Objekt." },
         ], { afb: "II", k: ["K5"] }),
       ] },
-      { titel: "Verändern", lh: "build", art: "Klasse abschreiben, nach Muster erweitern", min: 12, marken: ["PA"], bloecke: [
-        text("Öffne die Projektwerkstatt. Schreibe die Klasse ab, die ihr gemeinsam am Beamer entwickelt habt: Konstruktor, `fuettern()` und `status()`. Führe sie aus.\n\nSchreibe dann `spielen()` nach demselben Muster wie `fuettern()`: Hunger +10, Energie −15, Laune +20, Ausgabe „… spielt.“ Die Tests zeigen dir, wie weit du bist."),
+      { titel: "Mittippen und verändern", lh: "build", art: "Klasse gemeinsam schreiben, nach Muster erweitern", min: 22, marken: ["PA"], bloecke: [
+        text("**Mittippen:** Die Lehrkraft schreibt die Klasse am Beamer. Ihr schreibt gleichzeitig in der Projektwerkstatt mit: Konstruktor, `fuettern()` und `status()`.\n\n- **Driver** tippt.\n- **Navigator** vergleicht mit der Klassenkarte und achtet auf jedes `self.`\n\nFührt das Programm aus. Erscheint „Bello frisst.“?\n\n**Rollen tauschen.** Schreibt dann `spielen()` nach demselben Muster wie `fuettern()`: Hunger +10, Energie −15, Laune +20, Ausgabe „… spielt.“ Die Tests zeigen euch, wie weit ihr seid."),
         tool("werkstatt", { id: "w2" }),
         { t: "basis", titel: "Unsicher? Erst puzzeln, dann tippen.", inhalt: [tool("puzzle", { ids: ["P2"] })] },
       ] },
-      { titel: "Erweitern", lh: "build", art: "Eigenständig programmieren", min: 22, marken: ["PA"], bloecke: [
-        text("Ergänze in deinem Programm:\n\n1. `schlafen()`: Hunger +10, Energie +40\n2. `zeit_vergeht()`: Hunger +8, Energie −5, Laune −5\n3. eine eigene Methode von deiner Klassenkarte (Hefter, DS 1)\n\nFühre nach jeder Methode die Tests aus. Hilfen findest du in der Werkstatt im Reiter „Hilfen“."),
+      { titel: "Erweitern und prüfen", lh: "build", art: "Eigenständig programmieren, dann die Klasse prüfen", min: 17, marken: ["PA"], bloecke: [
+        text("**Rollen tauschen.** Ergänzt in eurem Programm:\n\n1. `schlafen()`: Hunger +10, Energie +40, Ausgabe „… schläft.“\n2. `zeit_vergeht()`: Fügt die Methode als fertigen Baustein ein (in der Werkstatt unter „Weitere Funktionen“, Cursor vorher in eine leere Zeile innerhalb der Klasse setzen). Vergleicht sie mit der Regelkarte.\n\nFührt danach die Tests aus."),
         tool("werkstatt", { id: "w2" }),
-        { t: "zusatz", titel: "Schon fertig? Finde den Fehler, dann viele Objekte in einer Liste.", inhalt: [tool("experiment", { id: "E4" }), tool("experiment", { id: "E5" })] },
+        text("**Funktioniert eure Klasse wirklich?** Ein grüner Test zeigt, dass sich Werte richtig ändern. Prüft jetzt selbst, ob zwei Haustiere unabhängig voneinander sind.\n\n1. Schreibt ins Hauptprogramm: `a = Haustier(\"A\")`, `b = Haustier(\"B\")`, `a.spielen()`, danach `a.status()` und `b.status()`.\n2. Notiert vorher die erwarteten Werte beider Objekte.\n3. Führt das Programm aus und vergleicht.\n4. Begründet, warum sich b nicht verändern darf."),
+        za("k2t1", "Welche Werte erwartet ihr nach a.spielen()?", ["a", "b"], W, [[40, 55, 80], [30, 70, 60]], { afb: "II", k: ["K4", "K5"], vorhersage: true }),
+        of("k2t2", "Begründet, warum sich die Werte von b nicht verändern dürfen.", ["Beim Aufruf a.spielen() steht self für a.", "Die Methode verändert nur die Attribute von a.", "b hat eigene Attributwerte; beide Objekte entstehen aus derselben Klasse, sind aber unabhängig."], { afb: "II", k: ["K5", "K2"] }),
+        { t: "zusatz", titel: "Schon fertig? Eigene Methode und Fehler finden", inhalt: [text("1. Ergänzt die eigene Methode von eurer Klassenkarte aus DS 1 (Hefter S. 5), zum Beispiel `baden()`. Sie soll mindestens einen Attributwert verändern.\n2. Angenommen, in `schlafen()` fehlt vor `energie` das `self.`. Schreibt ein kurzes Hauptprogramm, dessen Ausgabe diesen Fehler sichtbar machen würde. Probiert es aus, indem ihr das `self.` kurz entfernt."), tool("experiment", { id: "E4" }), tool("experiment", { id: "E5" })] },
       ] },
-      { titel: "Exit-Ticket", lh: "check", art: "Was habe ich heute gelernt?", min: 7, marken: ["EA"], bloecke: [
+      { titel: "Sichern und Exit-Ticket", lh: "check", art: "Merksätze prüfen, dann das Exit-Ticket: Gilt das auch außerhalb des Haustiers?", min: 12, marken: ["plenum", "EA"], bloecke: [
+        text("Die Merksätze formuliert ihr gemeinsam in der Klasse und tragt sie im Hefter (S. 7, E) ein. Prüft danach hier, ob ihr die Begriffe richtig zuordnet."),
+        zu("k2s1", "Ordne jedem Begriff die passende Aussage zu.", ["Klasse", "Objekt", "self", "Methode"],
+          ["beschreibt die gemeinsamen Attribute und Methoden aller Haustiere", "hat eigene Attributwerte, zum Beispiel bello mit Hunger 0", "steht beim Aufruf bello.fuettern() für bello", "beschreibt Verhalten und verändert die Attributwerte des aufgerufenen Objekts"],
+          [0, 1, 2, 3], { afb: "I", k: ["K1"] }),
+        text("**Exit-Ticket:** Jede Person bearbeitet es zuerst allein auf dem Zettel und gibt ihn ab. Danach gebt ihr eure Antworten hier gemeinsam ein und lest die Rückmeldung."),
         { t: "ticket", art: "exit", items: [
-          za("k2x1", "a = Haustier(\"Ari\"), b = Haustier(\"Bo\"), dann a.spielen(), b.fuettern(), a.zeit_vergeht(). Gib die Werte an.", ["a", "b"], W, [[48, 50, 75], [0, 70, 65]], { afb: "II", k: ["K4", "K6"], vorhersage: true }),
-          mc("k2x3", "In `fuettern()` steht `hunger = self.hunger - 30` (ohne `self.` vorn). Was passiert bei `bello.fuettern()`?", [
-            { t: "Python meldet einen Fehler.", ok: false, fb: "Die Zeile ist gültiges Python: Sie legt eine lokale Variable an." },
-            { t: "bello.hunger bleibt 30.", ok: true, fb: "Der neue Wert landet in einer lokalen Variablen. Das Objekt merkt sich nichts." },
-            { t: "bello.hunger wird 0.", ok: false, fb: "Dafür müsste der Wert im Objekt gespeichert werden: self.hunger = …" },
-          ], { afb: "II", k: ["K5"] }),
+          au("k2x1", "Ein Programm aus einem Warenlager. Welche Ausgabe erzeugt es?", PRODUKT_DS2, "8 10", { afb: "II", k: ["K4", "K6"] }),
+          of("k2x2", "Begründe, warum sich der Bestand von b nicht verändert.", ["Beim Aufruf a.verkaufen() steht self für a.", "Nur das Attribut bestand von a wird verändert.", "b hat einen eigenen Bestand."], { afb: "II", k: ["K5"] }),
+          mc("k2x3", "In `verkaufen()` steht stattdessen `bestand = self.bestand - 2` (ohne `self.` vorn). Was gibt das Programm jetzt aus?", [
+            { t: "8 10", ok: false, fb: "Dafür müsste der neue Wert im Objekt gespeichert werden: self.bestand = …" },
+            { t: "10 10", ok: true, fb: "Die Zuweisung legt eine lokale Variable bestand an. Das Attribut von a bleibt 10, Python meldet keinen Fehler." },
+            { t: "Python meldet einen Fehler.", ok: false, fb: "Die Zeile ist gültiges Python: Sie legt eine lokale Variable an. Fehler gäbe es erst, wenn man bestand ohne self. liest, bevor es belegt ist." },
+          ], { afb: "III", k: ["K5"] }),
         ] },
         { t: "meilenstein" }, { t: "sicherung" },
       ] },

@@ -7,7 +7,7 @@ import { erzeugeKonsole, ausfuehrenMitKonsole } from "../tools/konsole.js";
 import { WERKSTATT } from "../content/werkstatt.js";
 import { TESTS } from "../content/tests.js";
 import { WISSEN } from "../content/wissen.js";
-import { STARTGERUEST, SPIELSCHLEIFE } from "../content/code.js";
+import { STARTGERUEST, SPIELSCHLEIFE, BAUSTEIN_ZEIT } from "../content/code.js";
 import { regelnFuerPython } from "../config.js";
 import { meilensteinAktualisieren } from "../tools/projekt.js";
 import { ablaufAnsicht } from "../tools/ablauf.js";
@@ -79,7 +79,7 @@ export function werkstattSeite(params) {
   const mehr = el("select", { "aria-label": "Weitere Funktionen", class: "btn", style: { minHeight: "44px" } },
     el("option", { value: "" }, "Weitere Funktionen …"), el("option", { value: "ablauf" }, "Ablauf ansehen (Schritt für Schritt)"), el("option", { value: "objekte" }, "Objekte untersuchen"),
     el("option", { value: "sichern" }, "Sicherungspunkt anlegen"), el("option", { value: "export" }, "Als .py-Datei exportieren"), el("option", { value: "import" }, "Python-Datei importieren"),
-    el("option", { value: "geruest" }, "Notfall: Konstruktor und fuettern() einfügen (nur bei leerem Programm)"), el("option", { value: "schleife" }, "Baustein: Spielschleife einfügen"), el("option", { value: "seite" }, "Seitenleiste ein- oder ausblenden"),
+    el("option", { value: "geruest" }, "Notfall: Konstruktor und fuettern() einfügen (nur bei leerem Programm)"), el("option", { value: "zeit" }, "Baustein: zeit_vergeht() am Cursor einfügen"), el("option", { value: "schleife" }, "Baustein: Spielschleife einfügen"), el("option", { value: "seite" }, "Seitenleiste ein- oder ausblenden"),
     el("option", { value: "neustart" }, "Python neu starten"));
   mehr.addEventListener("change", () => { const v = mehr.value; mehr.value = ""; aktion(v); });
   kopfzeile.append(runBtn, stopBtn, suiteWahl, testBtn, mehr, el("span", { class: "klein", id: "ws-py" }));
@@ -169,6 +169,10 @@ export function werkstattSeite(params) {
     if (v === "geruest") {
       if (editor.code().trim()) return dialog({ titel: "Programm ist nicht leer", text: "Der Notfall-Baustein wird nur in ein leeres Programm eingefügt, damit nichts überschrieben wird. Lege bei Bedarf eine neue Datei über Export und Leeren an.", abbrechen: null });
       editor.setze(STARTGERUEST); store.setzeCode(STARTGERUEST);
+    }
+    if (v === "zeit") {
+      if (/def\s+zeit_vergeht\s*\(/.test(editor.code())) return dialog({ titel: "Schon vorhanden", text: "Dein Programm enthält bereits eine Methode zeit_vergeht().", abbrechen: null });
+      editor.einfuegenAmCursor("\n" + BAUSTEIN_ZEIT); toast("zeit_vergeht() am Cursor eingefügt. Steht die Methode eingerückt in der Klasse?");
     }
     if (v === "schleife") { editor.einfuegenAmCursor("\n\n" + SPIELSCHLEIFE + "\n"); toast("Spielschleife am Cursor eingefügt. Passe sie an dein Programm an."); }
     if (v === "seite") wurzel.classList.toggle("ohne-seite");

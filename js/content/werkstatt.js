@@ -3,19 +3,20 @@
 export const WERKSTATT = {
   w2: {
     kapitel: 2, titel: "Meine Haustierklasse", suite: "w2", vorlage: true,
-    ziel: "Übertrage die Regelkarte in Python: Klasse Haustier mit Konstruktor, den vier Methoden der Regelkarte und mindestens einer eigenen Methode von deiner Klassenkarte.",
+    ziel: "Übertrage die Regelkarte in Python: Klasse Haustier mit Konstruktor und den vier Methoden der Regelkarte. Prüfe danach, ob zwei Objekte unabhängig voneinander sind. Zusatz: deine eigene Methode von der Klassenkarte.",
     schritte: [
-      "Konstruktor und fuettern() nach dem Code am Beamer abschreiben, status() ergänzen.",
+      "Konstruktor, fuettern() und status() mit der Lehrkraft mittippen (Driver tippt, Navigator prüft self.).",
       "Ausführen: Erscheint „Bello frisst.“?",
-      "spielen() nach dem Muster von fuettern() schreiben.",
-      "schlafen() und zeit_vergeht() ergänzen.",
-      "Eine eigene Methode von deiner Klassenkarte ergänzen.",
+      "Rollen tauschen: spielen() nach dem Muster von fuettern() schreiben.",
+      "Rollen tauschen: schlafen() schreiben, zeit_vergeht() als Baustein einfügen.",
       "Nach jeder Methode die Tests ausführen.",
+      "Zwei Objekte a und b: Werte vorhersagen, ausführen, begründen.",
+      "Zusatz: eigene Methode von deiner Klassenkarte ergänzen.",
     ],
     hilfen: [
       "Schau auf deine Klassenkarte im Hefter: Jedes Attribut wird im Konstruktor angelegt, jede Methode mit def geschrieben.",
-      "In Methoden schreibt man Attribute immer mit self davor: self.hunger = self.hunger - 30. Ohne self entsteht nur eine lokale Variable, und das Objekt ändert sich nicht.",
-      "So beginnt spielen(), genau eingerückt wie fuettern():\n\n    def spielen(self):\n        self.hunger = self.hunger + 10\n        # Energie und Laune genauso\n        print(self.name, \"spielt.\")\n\nLäuft dein Konstruktor nicht? Bei leerem Programm kannst du unter „Bausteine“ Konstruktor und fuettern() als Notfall einfügen.",
+      "In Methoden schreibt man Attribute mit self davor: self.hunger = self.hunger - 30. Eine Zuweisung ohne self. legt nur eine lokale Variable an; das Objekt ändert sich nicht, und Python meldet keinen Fehler.",
+      "So beginnt spielen(), genau eingerückt wie fuettern():\n\n    def spielen(self):\n        self.hunger = self.hunger + 10\n        # Energie und Laune genauso\n        print(self.name, \"spielt.\")\n\nLäuft dein Konstruktor nicht? Bei leerem Programm kannst du unter „Weitere Funktionen“ Konstruktor und fuettern() als Notfall einfügen. Dort findest du auch zeit_vergeht() als Baustein.",
     ],
   },
   w3: {

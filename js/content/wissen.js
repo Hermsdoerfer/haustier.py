@@ -108,7 +108,7 @@ export const WISSEN = [
     antwort: "0, denn a und b verweisen auf dasselbe Objekt.",
     siehe: ["konstruktor", "objekt"] },
   { id: "self", begriff: "self", kapitel: 2,
-    definition: "self ist der erste Parameter jeder Methode. Er verweist auf das Objekt, dessen Methode gerade ausgeführt wird.",
+    definition: "self ist der erste Parameter jeder Methode. Er steht für das Objekt, für das die Methode aufgerufen wurde. Nur Zuweisungen der Form self.attribut = wert verändern dieses Objekt; eine Zuweisung ohne self. legt eine lokale Variable an.",
     beispiel: "Bei `bello.fuettern()` steht self für bello, bei `mimi.fuettern()` für mimi.",
     python: "def fuettern(self):\n    self.hunger = self.hunger - 30",
     vis: { typ: "ablauf", beispiel: "T1" },

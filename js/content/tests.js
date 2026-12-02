@@ -91,21 +91,6 @@ def _():
     ruhig(a.spielen); ruhig(a.spielen)
     erwarte(werte(b) == b0, "Objekt b behält seine Werte, wenn nur a spielt.", f"b hat {werte(b)}")
 
-@test("Mindestens eine eigene Methode", konzept="Methode", wissen="methode",
-      hinweis="Ergänze die eigene Methode von deiner Klassenkarte (Hefter, DS 1). Sie soll mindestens einen Attributwert verändern.")
-def _():
-    K = klasse("Haustier")
-    eigene = [n for n, v in vars(K).items() if callable(v) and n not in R["standard"] and not n.startswith("__")]
-    erwarte(eigene, "Die Klasse hat mindestens eine Methode, die nicht zu den vorgegebenen gehört.", "Keine eigene Methode gefunden.")
-    import inspect
-    t = neu()
-    for n in eigene:
-        f = getattr(t, n)
-        try:
-            if len(inspect.signature(f).parameters) == 0:
-                ruhig(f)
-        except TypeError:
-            pass
 `},
 
   // ---------------------------------------------------------------- Kapitel 3
