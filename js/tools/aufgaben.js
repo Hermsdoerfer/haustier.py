@@ -50,6 +50,23 @@ export function codeBlock(item) {
   return el("div", null, item.titel ? el("div", { class: "klein" }, item.titel) : null, pre);
 }
 
+// Programm nur ausführen (ohne Eingabefeld): Die Vorhersage steht im Hefter.
+export function ausfuehrBlock(item) {
+  const aus = el("div");
+  const knopfAus = knopf("In Python ausführen", async (e) => {
+    e.target.disabled = true; aus.textContent = "";
+    const kon = el("div", { class: "konsole" }); aus.appendChild(kon);
+    kon.textContent = "Python wird gestartet …\n";
+    let text = "";
+    try {
+      const r = await python.ausfuehren((item.kontext ? item.kontext + "\n\n" : "") + item.code, { onOut: (t) => { text += t; kon.textContent = text; } });
+      if (!r.ok && r.fehler) kon.textContent = text + `\n${r.fehler.typ}: ${r.fehler.text}`;
+    } catch (x) { kon.textContent = String(x.message || x); }
+    e.target.disabled = false;
+  }, "btn btn-primaer btn-klein");
+  return el("div", { class: "aufgabe", id: item.id ? "a-" + item.id : undefined }, codeBlock({ code: item.code, zeilennummern: true }), el("div", { class: "knopfreihe" }, knopfAus), aus);
+}
+
 function rueck(art, inhalt) { return el("div", { class: "rueckmeldung " + art, role: "status" }, inhalt); }
 
 const FORMATE = {

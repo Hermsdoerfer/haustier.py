@@ -8,7 +8,7 @@ import { WISSEN, KOMPETENZEN } from "../content/wissen.js";
 import { EXPERIMENTE, ABLAEUFE } from "../content/experimente.js";
 import { WERKSTATT } from "../content/werkstatt.js";
 import { TESTS } from "../content/tests.js";
-import { renderAufgabe, codeBlock } from "../tools/aufgaben.js";
+import { renderAufgabe, codeBlock, ausfuehrBlock } from "../tools/aufgaben.js";
 import { objektlabor, vorhersageTraining, rollenspiel, kapsellabor, klassenkarte, werkzeugRahmen } from "../tools/labore.js";
 import { ablaufAnsicht } from "../tools/ablauf.js";
 import { puzzleWerkzeug } from "../tools/puzzle.js";
@@ -66,6 +66,8 @@ function renderBlock(b, k) {
   if (b.t === "aufgabe") return renderAufgabe(b);
   if (b.t === "basis" || b.t === "zusatz") return el("details", { class: "stufe" }, el("summary", null, lhMarke(b.t === "basis" ? "hint" : "debug"), b.titel), el("div", { class: "stufe-inhalt" }, b.inhalt.map(x => renderBlock(x, k))));
   if (b.t === "code") return codeBlock(b);
+  if (b.t === "ausfuehren") return ausfuehrBlock(b);
+  if (b.t === "hefter") return el("div", { class: "hinweis hefter-verweis" }, el("strong", null, "✎ Im Hefter, " + b.ort + ": "), inline(b.text));
   if (b.t === "ticket") return el("div", { class: "ticket" }, el("div", { class: "ticket-kopf" }, el("strong", null, b.art === "entry" ? "Entry-Ticket" : "Exit-Ticket"),
     el("span", { class: "klein" }, b.art === "entry" ? "Wiederholung und Hinführung" : "Was habe ich heute gelernt?")), b.items.map(i => renderAufgabe(i)));
   if (b.t === "wissen") return el("div", { style: { margin: "10px 0" } }, el("div", { class: "klein" }, "Im Wissensspeicher:"), el("div", { class: "chips" }, b.ids.map(id => { const w = WISSEN.find(x => x.id === id); return el("a", { class: "chip", href: "#/wissen/" + id }, w ? w.begriff : id); })));
