@@ -3,16 +3,8 @@
 export const WERKSTATT = {
   w2: {
     kapitel: 2, titel: "Meine Haustierklasse", suite: "w2", vorlage: true,
-    ziel: "Übertrage die Regelkarte in Python: Klasse Haustier mit Konstruktor und den vier Methoden der Regelkarte. Prüfe danach, ob zwei Objekte unabhängig voneinander sind. Zusatz: deine eigene Methode von der Klassenkarte.",
-    schritte: [
-      "Konstruktor, fuettern() und status() mit der Lehrkraft mittippen (Driver tippt, Navigator prüft self.).",
-      "Ausführen: Erscheint „Bello frisst.“?",
-      "Rollen tauschen: spielen() nach dem Muster von fuettern() schreiben.",
-      "Rollen tauschen: schlafen() schreiben, zeit_vergeht() als Baustein einfügen.",
-      "Nach jeder Methode die Tests ausführen.",
-      "Zwei Objekte a und b: Werte vorhersagen, ausführen, begründen.",
-      "Zusatz: eigene Methode von deiner Klassenkarte ergänzen.",
-    ],
+    ziel: "Hier entsteht eure Klasse Haustier. Was ihr jeweils tun sollt, steht in Kapitel 2 im Auftrag des aktuellen Schritts.",
+    schritte: [],
     hilfen: [
       "Schau auf deine Klassenkarte im Hefter: Jedes Attribut wird im Konstruktor angelegt, jede Methode mit def geschrieben.",
       "In Methoden schreibt man Attribute mit self davor: self.hunger = self.hunger - 30. Eine Zuweisung ohne self. legt nur eine lokale Variable an; das Objekt ändert sich nicht, und Python meldet keinen Fehler.",

@@ -87,12 +87,13 @@ export const KAPITEL = [
         tool("ablauf", { beispiel: "T1" }),
       ] },
       { titel: "Mittippen und verändern", lh: "build", art: "Klasse gemeinsam schreiben, nach Muster erweitern", min: 22, marken: ["PA"], bloecke: [
-        text("**Mittippen:** Die Lehrkraft schreibt die Klasse am Beamer. Ihr schreibt gleichzeitig in der Projektwerkstatt mit: Konstruktor, `fuettern()` und `status()`.\n\n- **Driver** tippt.\n- **Navigator** vergleicht mit der Klassenkarte und achtet auf jedes `self.`\n\nFührt das Programm aus. Erscheint „Bello frisst.“?\n\n**Rollen tauschen.** Schreibt dann `spielen()` nach demselben Muster wie `fuettern()`: Hunger +10, Energie −15, Laune +20, Ausgabe „… spielt.“ Die Tests zeigen euch, wie weit ihr seid."),
-        tool("werkstatt", { id: "w2" }),
+        text("**Mittippen:** Die Lehrkraft schreibt die Klasse am Beamer. Ihr schreibt gleichzeitig in der Projektwerkstatt mit: Konstruktor, `fuettern()` und `status()`.\n\n- **Driver** tippt.\n- **Navigator** vergleicht mit der Klassenkarte und achtet auf jedes `self.`\n\nFührt das Programm aus. Erscheint „Bello frisst.“?"),
         { t: "hefter", ort: "S. 6, B2", text: "Nach dem Mittippen: Ordnet die Zeilen des Programms den Bestandteilen der Klassenkarte zu." },
+        text("**Rollen tauschen.** Schreibt dann `spielen()` nach demselben Muster wie `fuettern()`: Hunger +10, Energie −15, Laune +20, Ausgabe „… spielt.“ Die Tests zeigen euch, wie weit ihr seid."),
+        tool("werkstatt", { id: "w2" }),
         { t: "basis", titel: "Unsicher? Erst puzzeln, dann tippen.", inhalt: [tool("puzzle", { ids: ["P2"] })] },
       ] },
-      { titel: "Erweitern und prüfen", lh: "build", art: "Eigenständig programmieren, dann die Klasse prüfen", min: 17, marken: ["PA"], bloecke: [
+      { titel: "Erweitern und prüfen", lh: "build", art: "Eigenständig programmieren, dann die Klasse prüfen", min: 19, marken: ["PA"], bloecke: [
         text("**Rollen tauschen.** Ergänzt in eurem Programm:\n\n1. `schlafen()`: Hunger +10, Energie +40, Ausgabe „… schläft.“\n2. `zeit_vergeht()`: Fügt die Methode als fertigen Baustein ein (in der Werkstatt unter „Weitere Funktionen“, Cursor vorher in eine leere Zeile innerhalb der Klasse setzen). Vergleicht sie mit der Regelkarte.\n\nFührt danach die Tests aus."),
         tool("werkstatt", { id: "w2" }),
         text("**Funktioniert eure Klasse wirklich?** Ein grüner Test zeigt, dass sich Werte richtig ändern. Prüft jetzt selbst, ob zwei Haustiere unabhängig voneinander sind: Schreibt ins Hauptprogramm `a = Haustier(\"A\")`, `b = Haustier(\"B\")`, `a.spielen()`, danach `a.status()` und `b.status()`."),

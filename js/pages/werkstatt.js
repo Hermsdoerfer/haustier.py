@@ -192,8 +192,8 @@ export function werkstattSeite(params) {
       wahl.addEventListener("change", () => { auftrag = wahl.value; suiteWahl.value = WERKSTATT[auftrag].suite; store.aendern(x => { x.nav.werkstattAuftrag = auftrag; }); zeichneSeite(); });
       const erledigt = store.stand.antworten["ws-" + auftrag] || {};
       seitenpanel.append(teil(wahl), teil(el("div", { class: "marken" }, marke("projekt"), marke("pflicht")), el("strong", null, w.titel), el("p", null, w.ziel)),
-        teil(el("strong", null, "Arbeitsschritte"), el("div", { class: "kriterien" }, w.schritte.map((x, i) => el("label", null,
-          el("input", { type: "checkbox", checked: (erledigt.schritte || [])[i] ? true : undefined, onchange: (e) => store.aendern(st => { const a = st.antworten["ws-" + auftrag] || {}; const sch = [...(a.schritte || [])]; sch[i] = e.target.checked; st.antworten["ws-" + auftrag] = { ...a, schritte: sch }; }) }), el("span", null, x))))),
+        ...(w.schritte.length ? [teil(el("strong", null, "Arbeitsschritte"), el("div", { class: "kriterien" }, w.schritte.map((x, i) => el("label", null,
+          el("input", { type: "checkbox", checked: (erledigt.schritte || [])[i] ? true : undefined, onchange: (e) => store.aendern(st => { const a = st.antworten["ws-" + auftrag] || {}; const sch = [...(a.schritte || [])]; sch[i] = e.target.checked; st.antworten["ws-" + auftrag] = { ...a, schritte: sch }; }) }), el("span", null, x)))))] : []),
         teil(el("div", { class: "klein" }, "Gespeichert wird automatisch. Dein Code wird nie durch eine Musterlösung ersetzt."),
           null));
     }

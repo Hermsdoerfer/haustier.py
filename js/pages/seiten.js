@@ -51,7 +51,7 @@ const WERKZEUGE = {
       el("div", { class: "knopfreihe" }, el("a", { class: "btn btn-primaer btn-klein", href: "#/labor/" + e.id }, "Im Experimentierlabor öffnen"), st.vorhersage ? el("span", { class: "klein" }, "Vorhersage notiert") : null)]); },
   werkstatt: (b) => { const w = WERKSTATT[b.id]; const t = store.stand.tests[w.suite];
     return werkzeugRahmen(`Projektwerkstatt: ${w.titel}`, [marke("projekt"), marke("pflicht")], [el("p", null, w.ziel),
-      el("ol", { class: "auftraege" }, w.schritte.map(x => el("li", null, x))),
+      ...(w.schritte.length ? [el("ol", { class: "auftraege" }, w.schritte.map(x => el("li", null, x)))] : []),
       el("div", { class: "knopfreihe" }, el("a", { class: "btn btn-primaer", href: "#/werkstatt?auftrag=" + b.id }, "In der Projektwerkstatt bearbeiten"),
         el("span", { class: "klein" }, t ? `Letzter Testlauf: ${t.bestanden} von ${t.gesamt} bestanden (${uhrzeit(t.zeit)})` : "Noch keine Tests ausgeführt"))]); },
   modell: (b) => { const a = MODELLAUFGABEN[b.aufgabe]; const st = b.aufgabe === "m1" ? pruefeModell1() : null;
